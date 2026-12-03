@@ -413,8 +413,8 @@
     var DEPTS = {
       paperwork: {
         title: 'Paperwork',
-        // Website manager paperwork (same tab — no Apps Script iframe).
-        url: 'https://www.eightbellsbolney.com/manager/eight-bells/paperwork'
+        // Varlo paperwork (old Apps Script paperwork retired 3 Dec 2026). Own login, plain navigation.
+        url: 'https://app.varlo.co.uk/paperwork?site=9badad57-2c6f-4f46-836e-586683ec2865'
       },
       menus: {
         title: 'Menus',
@@ -572,7 +572,11 @@
       // same tab (not the app iframe). With the hub PIN in memory, POST hand-off
       // so the website sets its session cookie; otherwise location.assign and
       // the site asks for the PIN itself.
-      if (id === 'menus' || id === 'cards' || id === 'paperwork') {
+      if (id === 'paperwork') {
+        location.assign(dept.url);
+        return;
+      }
+      if (id === 'menus' || id === 'cards') {
         if (rememberedPin && isWebsiteManagerUrl(dept.url)) {
           submitWebsiteHandoff(dept.url, rememberedPin);
         } else {
